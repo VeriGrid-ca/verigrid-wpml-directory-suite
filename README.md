@@ -1,93 +1,65 @@
 # VeriGrid WPML Directory Suite
 
-**Version:** 1.3.0  
-**Requires:** WordPress 6.0+ | PHP 7.4+ | WPML Multilingual CMS | GeoDirectory  
-**License:** GPL-2.0-or-later  
-**Homepage:** https://verigrid.ca/verigrid-wpml-directory-suite/
+**Current Release:** v1.3.0 | **License:** GPLv2+ | **Homepage:** [verigrid.ca](https://verigrid.ca/verigrid-wpml-directory-suite/)
 
-Bulk-link CSV-imported GeoDirectory translations in WPML at **0 WPML translation words**, audit existing translation links, resolve TRID collisions, rescue misplaced imports, sync translated category map icons, and enable opt-in GeoDirectory + WPML compatibility fixes.
+An independent, free, open-source (**GPLv2+**) WordPress utility built by [VeriGrid](https://verigrid.ca) for site owners operating large multilingual directories with **GeoDirectory** and **WPML**—linking CSV-imported translations at **0 WPML translation words**.
 
----
-
-## Why This Plugin Exists
-
-GeoDirectory's native CSV importer stores custom fields in its own database tables and ignores unregistered columns (such as `_wpml_import_*`). Standard WPML import tools therefore cannot link bulk-imported secondary-language listings to their default-language originals.
-
-**VeriGrid WPML Directory Suite** bridges that gap using WPML's official `wpml_set_element_language_details` API and consolidates the most common GeoDirectory + WPML multilingual fixes into a single lightweight, opt-in plugin.
+> **Important Notice & Backup Warning:** This plugin performs bulk database operations on GeoDirectory listings, taxonomy metadata, and WPML translation tables. Always take a full database backup and run a **Dry-Run Preview** before executing batch linking, rescue operations, or category syncs. VeriGrid WPML Directory Suite is an independent third-party utility and is not affiliated with, endorsed by, or sponsored by GeoDirectory (AyeCode) or WPML (OnTheGoSystems). Provided as-is under GPLv2+ with no warranty.
 
 ---
 
-## Features
+## Key Features
 
-### 1. CSV Translation Linker & Link Integrity Audit
-- **0 WPML Translation Words:** Links already-translated, CSV-imported listings directly via WPML's internal `trid` API.
-- **Configurable Primary Match Field:** Match listings by any unique GeoDirectory field (e.g., `lab_id`, `certificate_number`, `license_number`), with upfront uniqueness warnings and safe title-only fallback (automatically disabled when multiple originals share a title).
-- **TRID Collision Guardrails & Side-by-Side Resolution:** Detects occupied target-language `trid`s upfront, skips collisions during live batches so posts are never orphaned, and displays a 3-column comparison table (Candidate / Original / Claiming Post) with one-click unlinking.
-- **Read-Only Link Integrity Audit:** Compares the chosen Primary Match Field across all already-linked pairs to immediately catch cross-linked multi-branch listings.
-- **Batched AJAX Execution & Self-Verification:** Processes 100 listings per request with accessible in-DOM confirmation modals, a live progress bar, and automatic post-run verification.
+### Tab 1 — CSV Translation Linker, Audit & Import Rescue
+- **Chunked AJAX Batch Linking (0 WPML Words):** Links multilingual GeoDirectory listings in safe batches (100 listings per batch) using configurable match fields (e.g., `lab_id`, `certificate_number`) with upfront uniqueness warnings and safe title fallback (automatically disabled when multiple originals share a title).
+- **TRID Collision Guardrails & Side-by-Side Resolution:** Detects occupied target-language `trid`s before writing, skips collisions during live batches so posts are never orphaned, and displays a 3-column comparison table (Candidate / Original / Claiming Post) with one-click unlinking.
+- **Link Integrity Audit (Read-Only):** Compares the chosen Primary Match Field across all already-linked pairs to immediately surface cross-linked multi-branch listings.
+- **Misplaced Import Rescue & Orphan Preflight Check:** Flags published posts missing WPML `icl_translations` records before you run a batch, and rescues translated listings accidentally imported under the default language.
+- **In-DOM Confirmation Modals & Self-Verification:** Uses accessible in-DOM modals (no native `window.confirm()` dialogs) and automatically runs a post-batch verification check.
 
-### 2. Rescue Misplaced Imports & Orphan Preflight Check
-- **Orphan Preflight Banner:** Compares published posts in `wp_posts` against `icl_translations` and alerts you to run **WPML -> Support -> Set language information** before linking if any records are missing.
-- **Rescue Mode:** Reassigns translated listings accidentally imported under the default language (identified by a unique target-language phrase in `post_content`) and links them to their originals without deleting or re-importing.
+### Tab 2 — Category Map Icon & Legend Sync
+- **One-Click Visual Parity:** Synchronizes GeoDirectory category map icons (`ct_cat_icon`, `ct_cat_font_icon`, `ct_cat_color`) and flushes cached map legends across all active WPML languages.
+- **Dry-Run Previews:** Inspect proposed term-meta updates before writing anything to the database.
 
-### 3. Category Map Icon & Legend Sync
-- Copies `ct_cat_icon`, `ct_cat_font_icon`, and `ct_cat_color` term meta from default-language categories to all active WPML-translated categories (with Dry-Run preview) and clears GeoDirectory's cached map legend icons.
-
-### 4. Opt-In Frontend Compatibility Fixes (Disabled by Default)
-All frontend hooks remain inactive until explicitly enabled under **WPML -> Directory Suite -> 3. Frontend Compatibility Fixes**:
-- **GD Location Language Switcher Fix:** Preserves `/location/...` paths across WPML's language switcher when `GD Location` is left untranslated (supports directory, subdomain, and `?lang=` URL formats, with auto-detected location slug).
-- **`[gd_listings]` Language Filter:** Restricts `[gd_listings]` widgets to the active WPML language to prevent translated listings from bleeding into untranslated Location pages.
-- **GD Dynamic Template Routing:** Routes `page_details`, `page_archive`, `page_archive_item`, and `page_search` to their active-language WPML translations on the frontend while deliberately excluding `page_location`.
+### Tab 3 — Opt-In Frontend Compatibility Fixes *(Disabled by Default)*
+- **GD Location Language Switcher:** Preserves `/location/...` paths across WPML's language switcher when `GD Location` is left untranslated (auto-detects custom location slugs and supports directory, subdomain, and `?lang=` WPML URL formats).
+- **`[gd_listings]` Language Filter:** Restricts `[gd_listings]` widgets to the active WPML language to prevent translated listings from bleeding into untranslated location pages.
+- **GD Dynamic Template Routing:** Routes GeoDirectory template pages (`page_details`, `page_archive`, `page_archive_item`, `page_search`) to their active-language WPML translations on the frontend while deliberately excluding `page_location`.
+- **Clean Uninstall:** Removes plugin options cleanly upon uninstallation (`uninstall.php`).
 
 ---
 
 ## Installation
 
-### From a GitHub Release (Recommended for WordPress Admins)
-1. Download `verigrid-wpml-directory-suite-v1.3.0.zip` from the [Releases](../../releases) page.
-2. In WordPress, go to **Plugins -> Add New -> Upload Plugin**, select the `.zip` file, and click **Install Now -> Activate**.
-3. Open **WPML -> Directory Suite** (or click **Open Suite** from the Plugins screen).
+1. Download `verigrid-wpml-directory-suite-v1.3.0.zip` from the [**Releases**](../../releases) page.
+2. In your WordPress Admin, go to **Plugins → Add New → Upload Plugin**.
+3. Upload the `.zip` file, click **Install Now**, and **Activate**.
+4. Open **WPML → Directory Suite** and make a full database backup before running any bulk tool.
 
-### From Source
-Clone or copy the repository contents into `/wp-content/plugins/verigrid-wpml-directory-suite/` and activate the plugin in WordPress.
+**v1.3.0 SHA-256:** `ce6adf14eab76bb4f644209228364135bbdc4bd9350e47fb5081803c79c90769`
 
 ---
 
-## Recommended Workflow
+## Requirements
 
-1. **Back up your database** before running any bulk operation.
-2. Switch the WordPress admin bar language selector to your **target language** before importing your translated CSV.
-3. Import via **GeoDirectory -> Settings -> Import / Export -> Listings: Import CSV** with **If post ID already exists -> Skip row**.
-4. Open **WPML -> Directory Suite -> 1. CSV Translation Linker**. If the preflight banner flags missing WPML records, run **WPML -> Support -> Fix language data -> Set language information** first.
-5. Select your Target Language, Post Type (`gd_place`), and a unique Primary Match Field, then click **Preview Matches (Dry Run)**.
-6. Resolve any **TRID Collisions** or **Unmatched** rows, then click **Link Translations Now (Batched)**.
-7. Once post-run self-verification passes, run **GeoDirectory -> Status -> Tools -> Term counts** and purge your page/object cache.
+- WordPress 6.0+
+- PHP 7.4+ (PHP 8.1+ recommended)
+- GeoDirectory v2+
+- WPML Multilingual CMS
 
 ---
 
 ## Changelog
 
-### v1.3.0
-- Replaced native JavaScript `window.confirm()` and `alert()` dialogs with an accessible in-DOM confirmation modal across all execute and unlink actions.
-- Added upfront TRID collision detection, automatic batch skipping, and a 3-column side-by-side collision table with one-click Claimant Unlinking.
-- Added read-only Link Integrity Audit mode on Tab 1.
-- Added match-field uniqueness pre-checks and safe title fallback (disabled when multiple originals share a title).
-- Added preflight orphan warning banner when published posts lack WPML `icl_translations` records.
-- Added automatic post-run self-verification after batched runs complete.
-- Added opt-in **GD Dynamic Template Routing** toggle on Tab 3.
-
-### v1.2.1
-- Auto-detected WPML's newer `tm/menu/main.php` sidebar menu slug (with legacy `languages.php` and `tools.php` fallbacks).
-- Fixed Target Language dropdown labels to use WPML's `translated_name` / `native_name` keys.
-
-### v1.2.0
-- Relocated menu to **WPML -> Directory Suite**, added configurable Primary Match Field, chunked AJAX batching, Category Icon Sync tab, and opt-in Frontend Compatibility Fixes tab.
-
-### v1.1.0 & v1.0.0
-- Initial internal releases with Standard Linker and Rescue Misplaced Imports mode.
+- **v1.3.0:** Replaced native JS confirm/alert dialogs with in-DOM confirmation modals; added upfront TRID collision detection, batch skipping, and 3-column side-by-side resolution with one-click Claimant Unlinking; added read-only Link Integrity Audit; added match-field uniqueness pre-checks and safe title fallback; added orphan preflight banner and automatic post-run self-verification; added opt-in GD Dynamic Template Routing toggle on Tab 3.
+- **v1.2.1:** Auto-detected WPML's `tm/menu/main.php` sidebar menu slug and fixed Target Language dropdown labels.
+- **v1.2.0:** Docked under WPML → Directory Suite; added configurable Primary Match Field, chunked AJAX batching, Category Icon Sync, and opt-in Frontend Compatibility Fixes.
+- **v1.1.0 & v1.0.0:** Initial internal releases with Standard Linker and Rescue Misplaced Imports mode.
 
 ---
 
-## Disclaimer
+## License
 
-VeriGrid WPML Directory Suite is an independent open-source utility developed by [VeriGrid](https://verigrid.ca) and released under the GPL-2.0-or-later license. It is **not** affiliated with, endorsed by, or officially supported by OnTheGoSystems (WPML) or AyeCode Ltd (GeoDirectory). Always maintain verified database backups and test in a staging environment before running bulk operations on a live site.
+Licensed under the **GNU General Public License v2.0 or later (GPLv2+)**.
+
+Built and maintained in production across the [VeriGrid](https://verigrid.ca/verigrid-wpml-directory-suite/) directory network.
