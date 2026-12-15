@@ -57,9 +57,22 @@ An independent, free, open-source (**GPLv2+**) WordPress utility built by [VeriG
 - **v1.1.0 & v1.0.0:** Initial internal releases with Standard Linker and Rescue Misplaced Imports mode.
 
 ---
+
+## Live Production Deployments
+
+VeriGrid WPML Directory Suite is actively maintained and runs in production across VeriGrid's trilingual (EN / FR / ES) B2B laboratory directories:
+
+- [MetrologyIndex](https://metrologyindex.com) — Calibration & metrology laboratories
+- [EnviroLabIndex](https://envirolabindex.com) — Environmental testing laboratories
+- [EMCLabIndex](https://emclabindex.com) — EMC, RF & product safety laboratories
+
+---
+
 ## Support Policy
 
 This plugin is built for internal use across the VeriGrid directory network and shared publicly **as-is** under the GPLv2+ license. **No support is provided.** VeriGrid does not offer troubleshooting, installation assistance, custom configuration, or bug-fix guarantees via GitHub, email, or verigrid.ca, and GitHub Issues are intentionally disabled. Use at your own risk, test in a staging environment first, and always maintain verified database backups before running bulk operations.
+
+---
 
 ## License
 
