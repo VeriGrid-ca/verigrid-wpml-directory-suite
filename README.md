@@ -1,81 +1,37 @@
 # VeriGrid WPML Directory Suite
 
-**Current Release:** v1.3.0 | **License:** GPLv2+ | **Homepage:** [verigrid.ca](https://verigrid.ca/verigrid-wpml-directory-suite/)
+**Version:** 1.4.1  
+**Requires:** WordPress 6.0+ | PHP 7.4+ | WPML Multilingual CMS | GeoDirectory  
+**License:** GPL-2.0-or-later  
+**Homepage:** https://verigrid.ca/verigrid-wpml-directory-suite/
 
-An independent, free, open-source (**GPLv2+**) WordPress utility built by [VeriGrid](https://verigrid.ca) for site owners operating large multilingual directories with **GeoDirectory** and **WPML**—linking CSV-imported translations at **0 WPML translation words**.
-
-> **Important Notice & Backup Warning:** This plugin performs bulk database operations on GeoDirectory listings, taxonomy metadata, and WPML translation tables. Always take a full database backup and run a **Dry-Run Preview** before executing batch linking, rescue operations, or category syncs. VeriGrid WPML Directory Suite is an independent third-party utility and is not affiliated with, endorsed by, or sponsored by GeoDirectory (AyeCode) or WPML (OnTheGoSystems). Provided as-is under GPLv2+ with no warranty.
+Guided toolkit for GeoDirectory + WPML directories: bulk-link CSV-imported translations in WPML at **0 WPML translation words** using auto-detected short-ID comparison fields with live uniqueness scoring, audit existing translation links, resolve TRID collisions side-by-side, rescue misplaced imports, sync translated category map icons, and enable opt-in GeoDirectory + WPML frontend compatibility fixes.
 
 ---
 
-## Key Features
+## What's New in v1.4.1 & v1.4.0
 
-### Tab 1 — CSV Translation Linker, Audit & Import Rescue
-- **Chunked AJAX Batch Linking (0 WPML Words):** Links multilingual GeoDirectory listings in safe batches (100 listings per batch) using configurable match fields (e.g., `lab_id`, `certificate_number`) with upfront uniqueness warnings and safe title fallback (automatically disabled when multiple originals share a title).
-- **TRID Collision Guardrails & Side-by-Side Resolution:** Detects occupied target-language `trid`s before writing, skips collisions during live batches so posts are never orphaned, and displays a 3-column comparison table (Candidate / Original / Claiming Post) with one-click unlinking.
-- **Link Integrity Audit (Read-Only):** Compares the chosen Primary Match Field across all already-linked pairs to immediately surface cross-linked multi-branch listings.
-- **Misplaced Import Rescue & Orphan Preflight Check:** Flags published posts missing WPML `icl_translations` records before you run a batch, and rescues translated listings accidentally imported under the default language.
-- **In-DOM Confirmation Modals & Self-Verification:** Uses accessible in-DOM modals (no native `window.confirm()` dialogs) and automatically runs a post-batch verification check.
-
-### Tab 2 — Category Map Icon & Legend Sync
-- **One-Click Visual Parity:** Synchronizes GeoDirectory category map icons (`ct_cat_icon`, `ct_cat_font_icon`, `ct_cat_color`) and flushes cached map legends across all active WPML languages.
-- **Dry-Run Previews:** Inspect proposed term-meta updates before writing anything to the database.
-
-### Tab 3 — Opt-In Frontend Compatibility Fixes *(Disabled by Default)*
-- **GD Location Language Switcher:** Preserves `/location/...` paths across WPML's language switcher when `GD Location` is left untranslated (auto-detects custom location slugs and supports directory, subdomain, and `?lang=` WPML URL formats).
-- **`[gd_listings]` Language Filter:** Restricts `[gd_listings]` widgets to the active WPML language to prevent translated listings from bleeding into untranslated location pages.
-- **GD Dynamic Template Routing:** Routes GeoDirectory template pages (`page_details`, `page_archive`, `page_archive_item`, `page_search`) to their active-language WPML translations on the frontend while deliberately excluding `page_location`.
-- **Clean Uninstall:** Removes plugin options cleanly upon uninstallation (`uninstall.php`).
+- **Smarter Short-ID Primary Match Field Discovery (v1.4.1):** Automatically inspects GeoDirectory custom fields, detail table columns, and post meta while excluding HTML tables (e.g., `accreditations_table`), `textarea`/`html` fields, multiline content, serialized payloads, and >120-character prose columns—ranking compact permanent IDs (`lab_id`, `certificate_number`, `license_number`, `sku`) at the top of the **Recommended** tier.
+- **Backward-Compatible Admin URL Redirect (v1.4.1):** Automatically redirects legacy `?page=verigrid-wpml-suite` links and bookmarks from v1.2.x/v1.3.0 to `?page=verigrid-wpml-directory-suite` (preserving active `tab` parameters).
+- **Auto-Detected Directory & Category Taxonomy Dropdowns:** Selects registered GeoDirectory post types (`gd_place`, etc.) on Tab 1 and category taxonomies (`gd_placecategory`, etc.) on Tab 2 automatically.
+- **At-a-Glance Directory Language Snapshot:** Live header bar on Tab 1 displaying per-language published counts, balance badges, and missing-WPML-record preflight checks.
+- **Guided Step-by-Step Action Cards:** Every button and toggle across Tabs 1, 2, and 3 displays a **Read-Only** or **Writes to Database** badge, what symptom it addresses, and when to click it.
+- **Collapsible Quick-Start Workflow & Emergency Rescue Panel:** Keeps the everyday interface clean while making the 4-step CSV import checklist and Rescue Misplaced Imports tool available in one click.
+- **Stronger Matching & Diagnostic Tables:** Supports unique-field matching even when titles are localized, remembers your last-used Match Field per post type, adds a user-controllable **Allow Safe Title-Only Fallback** toggle (blocking fallback across conflicting non-empty field values), explains per-row Unmatched reasons, and adds one-click **Unlink** buttons directly inside Link Integrity Audit mismatch tables.
 
 ---
 
 ## Installation
 
-1. Download `verigrid-wpml-directory-suite-v1.3.0.zip` from the [**Releases**](../../releases) page.
-2. In your WordPress Admin, go to **Plugins → Add New → Upload Plugin**.
-3. Upload the `.zip` file, click **Install Now**, and **Activate**.
-4. Open **WPML → Directory Suite** and make a full database backup before running any bulk tool.
-
-**v1.3.0 SHA-256:** `ce6adf14eab76bb4f644209228364135bbdc4bd9350e47fb5081803c79c90769`
+1. **Back up your WordPress database** before running any bulk operation.
+2. Download `verigrid-wpml-directory-suite-v1.4.1.zip` (SHA-256: `42e96892e8eb6ce5f6417c2a944edc5175eb3d8ad444bcb69e2553591ee5dc18`).
+3. In WordPress, go to **Plugins -> Add New -> Upload Plugin**, upload `verigrid-wpml-directory-suite-v1.4.1.zip`, and click **Install Now -> Replace current with uploaded** (or **Activate**).
+4. Open **WPML -> Directory Suite** in the left sidebar (or click **Open Suite** on the Plugins screen).
 
 ---
 
-## Requirements
+## Support Policy & Disclaimer
 
-- WordPress 6.0+
-- PHP 7.4+ (PHP 8.1+ recommended)
-- GeoDirectory v2+
-- WPML Multilingual CMS
+This plugin is built for internal use across the VeriGrid directory network and shared publicly as-is under the GPL-2.0-or-later license. **No support is provided.** VeriGrid does not offer troubleshooting, installation assistance, custom configuration, or bug-fix guarantees via GitHub, email, or verigrid.ca. Always test in a staging environment first and maintain verified database backups.
 
----
-
-## Changelog
-
-- **v1.3.0:** Replaced native JS confirm/alert dialogs with in-DOM confirmation modals; added upfront TRID collision detection, batch skipping, and 3-column side-by-side resolution with one-click Claimant Unlinking; added read-only Link Integrity Audit; added match-field uniqueness pre-checks and safe title fallback; added orphan preflight banner and automatic post-run self-verification; added opt-in GD Dynamic Template Routing toggle on Tab 3.
-- **v1.2.1:** Auto-detected WPML's `tm/menu/main.php` sidebar menu slug and fixed Target Language dropdown labels.
-- **v1.2.0:** Docked under WPML → Directory Suite; added configurable Primary Match Field, chunked AJAX batching, Category Icon Sync, and opt-in Frontend Compatibility Fixes.
-- **v1.1.0 & v1.0.0:** Initial internal releases with Standard Linker and Rescue Misplaced Imports mode.
-
----
-
-## Live Production Deployments
-
-VeriGrid WPML Directory Suite is actively maintained and runs in production across VeriGrid's trilingual (EN / FR / ES) B2B laboratory directories:
-
-- [MetrologyIndex](https://metrologyindex.com) — Calibration & metrology laboratories
-- [EnviroLabIndex](https://envirolabindex.com) — Environmental testing laboratories
-- [EMCLabIndex](https://emclabindex.com) — EMC, RF & product safety laboratories
-
----
-
-## Support Policy
-
-This plugin is built for internal use across the VeriGrid directory network and shared publicly **as-is** under the GPLv2+ license. **No support is provided.** VeriGrid does not offer troubleshooting, installation assistance, custom configuration, or bug-fix guarantees via GitHub, email, or verigrid.ca, and GitHub Issues are intentionally disabled. Use at your own risk, test in a staging environment first, and always maintain verified database backups before running bulk operations.
-
----
-
-## License
-
-Licensed under the **GNU General Public License v2.0 or later (GPLv2+)**.
-
-Built and maintained in production across the [VeriGrid](https://verigrid.ca/verigrid-wpml-directory-suite/) directory network.
+Not affiliated with, endorsed by, or officially supported by OnTheGoSystems (WPML) or AyeCode Ltd (GeoDirectory).

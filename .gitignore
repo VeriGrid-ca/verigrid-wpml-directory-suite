@@ -1,0 +1,13 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local build artifacts
+*.zip
+*.log
+node_modules/
+vendor/
